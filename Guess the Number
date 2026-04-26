@@ -6,9 +6,15 @@ root.title("Guess the Number")
 root.geometry("400x300")
 
 secret = random.randint(1,100)
+guesses = 0
+max_guesses = 10
 
 def check_guess():
     text = guess_entry.get().strip()
+    global guesses
+    guesses = guesses + 1
+    if guesses == max_guesses:
+        title_label.config(text=f"Game Over")
 
     if not text.isdigit():
         result_label.config(text="Please enter a number!")
